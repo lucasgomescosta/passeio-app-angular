@@ -1,0 +1,171 @@
+<div class="flex h-screen bg-gray-100">
+  <!-- Drawer Menu Lateral -->
+  <div class="w-64 bg-blue-900 text-white shadow-lg flex flex-col">
+    <div class="p-6 border-b border-blue-800">
+      <h2 class="text-2xl font-bold">🗺️ Passeio App</h2>
+    </div>
+
+    <nav class="p-4 space-y-2 flex-1 overflow-y-auto">
+      <!-- Menu Galeria (simples) -->
+      <button
+        (click)="navegar('/paginas/galeria')"
+        class="w-full text-left px-4 py-2 rounded transition flex items-center gap-2 border-l-4"
+        [ngClass]="
+          isRotaAtiva('/paginas/galeria')
+            ? 'bg-blue-700 border-blue-300 font-semibold shadow-inner'
+            : 'border-transparent hover:bg-blue-800'
+        "
+      >
+        🎨 Galeria
+      </button>
+
+      <!-- Menu Lugares (expansível) -->
+      <div>
+        <button
+          (click)="toggleMenu('lugares')"
+          class="w-full text-left px-4 py-2 rounded transition flex justify-between items-center border-l-4"
+          [ngClass]="
+            menuAberto() === 'lugares'
+              ? 'bg-blue-800 border-blue-300 font-semibold'
+              : 'border-transparent hover:bg-blue-800'
+          "
+        >
+          <span class="flex items-center gap-2">📍 Lugares</span>
+          <span
+            class="transition-transform duration-200"
+            [ngClass]="{ 'rotate-180': menuAberto() === 'lugares' }"
+            >▼</span
+          >
+        </button>
+        <div
+          class="overflow-hidden transition-all duration-200 bg-blue-950/40 rounded mt-1 ml-4 space-y-1"
+          [ngClass]="menuAberto() === 'lugares' ? 'max-h-40 py-1' : 'max-h-0'"
+        >
+          <button
+            (click)="navegar('/paginas/lugares/cadastro')"
+            class="block w-full text-left px-4 py-2 text-sm rounded border-l-4"
+            [ngClass]="
+              isRotaAtiva('/paginas/lugares/cadastro')
+                ? 'bg-blue-600 border-blue-300 font-semibold'
+                : 'border-transparent hover:bg-blue-700'
+            "
+          >
+            + Cadastrar Local
+          </button>
+          <button
+            (click)="navegar('/paginas/lugares/listagem')"
+            class="block w-full text-left px-4 py-2 text-sm rounded border-l-4"
+            [ngClass]="
+              isRotaAtiva('/paginas/lugares/listagem')
+                ? 'bg-blue-600 border-blue-300 font-semibold'
+                : 'border-transparent hover:bg-blue-700'
+            "
+          >
+            📋 Listar Locais
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Categorias (expansível) -->
+      <div>
+        <button
+          (click)="toggleMenu('categorias')"
+          class="w-full text-left px-4 py-2 rounded transition flex justify-between items-center border-l-4"
+          [ngClass]="
+            menuAberto() === 'categorias'
+              ? 'bg-blue-800 border-blue-300 font-semibold'
+              : 'border-transparent hover:bg-blue-800'
+          "
+        >
+          <span class="flex items-center gap-2">🏷️ Categorias</span>
+          <span
+            class="transition-transform duration-200"
+            [ngClass]="{ 'rotate-180': menuAberto() === 'categorias' }"
+            >▼</span
+          >
+        </button>
+        <div
+          class="overflow-hidden transition-all duration-200 bg-blue-950/40 rounded mt-1 ml-4 space-y-1"
+          [ngClass]="menuAberto() === 'categorias' ? 'max-h-40 py-1' : 'max-h-0'"
+        >
+          <button
+            (click)="navegar('/paginas/categorias/cadastro')"
+            class="block w-full text-left px-4 py-2 text-sm rounded border-l-4"
+            [ngClass]="
+              isRotaAtiva('/paginas/categorias/cadastro')
+                ? 'bg-blue-600 border-blue-300 font-semibold'
+                : 'border-transparent hover:bg-blue-700'
+            "
+          >
+            + Cadastrar Categoria
+          </button>
+          <button
+            (click)="navegar('/paginas/categorias/listagem')"
+            class="block w-full text-left px-4 py-2 text-sm rounded border-l-4"
+            [ngClass]="
+              isRotaAtiva('/paginas/categorias/listagem')
+                ? 'bg-blue-600 border-blue-300 font-semibold'
+                : 'border-transparent hover:bg-blue-700'
+            "
+          >
+            📋 Listar Categorias
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Perfil do usuário logado -->
+    <div *ngIf="perfil()" class="p-4 border-t border-blue-800 flex items-center gap-3">
+      <img
+        *ngIf="perfil().picture && !fotoComErro(); else semFoto"
+        [src]="perfil().picture"
+        (error)="fotoComErro.set(true)"
+        alt="Foto do perfil"
+        class="w-10 h-10 rounded-full object-cover flex-shrink-0"
+      />
+      <ng-template #semFoto>
+        <div
+          class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-semibold flex-shrink-0"
+          aria-hidden="true"
+        >
+          {{ perfil().name ? perfil().name.charAt(0).toUpperCase() : '?' }}
+        </div>
+      </ng-template>
+      <div class="min-w-0">
+        <p class="text-sm font-semibold truncate">{{ perfil().name }}</p>
+        <p class="text-xs text-blue-200 truncate">{{ perfil().email }}</p>
+      </div>
+    </div>
+
+    <!-- Botão Sair -->
+    <div class="p-4 border-t border-blue-800">
+      <button
+        (click)="logout()"
+        class="w-full text-left px-4 py-2 rounded hover:bg-red-700 transition"
+      >
+        🚪 Sair
+      </button>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-500 to-blue-700 text-white p-6 shadow-lg">
+      <div>
+        <h1 class="text-3xl font-bold">{{ props().title }}</h1>
+        <p class="text-lg mt-2">{{ props().subtitle }}</p>
+      </div>
+    </header>
+
+    <!-- Conteúdo -->
+    <div class="flex-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-200 text-center p-4 mt-6">
+      <p class="text-gray-700 text-sm">&copy; 2026 Todos os direitos reservados.</p>
+    </footer>
+  </div>
+</div>

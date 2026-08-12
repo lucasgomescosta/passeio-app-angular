@@ -1,0 +1,46 @@
+{
+  "categorias": [
+    {
+      "id": "1",
+      "nome": "Restaurantes",
+      "descricao": "Locais para refeições e gastronomia."
+    },
+    {
+      "id": "2",
+      "nome": "Praias",
+      "descricao": "Destinos litorâneos para lazer e relaxamento."
+    },
+    {
+      "id": "3",
+      "nome": "Shopping",
+      "descricao": "Centros comerciais para compras e entretenimento."
+    }
+  ],
+  "lugares": [
+    {
+      "id": "1",
+      "nome": "Praia do Forte",
+      "categoria": "Praias",
+      "localizacao": "Bahia, Brasil",
+      "urlFoto": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Praia_do_Forte_Bahia.jpg",
+      "avaliacao": 5
+    },
+    {
+      "id": "2",
+      "nome": "Shopping Iguatemi",
+      "categoria": "Shopping",
+      "localizacao": "São Paulo, Brasil",
+      "urlFoto": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Shopping_Center_Iguatemi_São_Paulo.jpg",
+      "avaliacao": 5
+    },
+    {
+      "id": "3",
+      "nome": "Restaurante Sabor & Arte",
+      "categoria": "Restaurantes",
+      "localizacao": "Rio de Janeiro, Brasil",
+      "urlFoto": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+      "avaliacao": 5
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
