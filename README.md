@@ -112,9 +112,9 @@ As credenciais do cliente Google ficam em [src/app/auth.config.ts](src/app/auth.
 | --------------------------------------------- | ----------------------- | ------------------------------------------------ |
 | `src/environments/environment.ts`             | `http://localhost:3000` | Padrão / desenvolvimento                         |
 | `src/environments/environment.development.ts` | `http://localhost:3000` | `ng serve` (development)                         |
-| `src/environments/environment.production.ts`  | `http://localhost:4000` | Build de produção (`--configuration production`) |
+| `src/environments/environment.production.ts`  | `/api`                  | Build de produção (`--configuration production`) |
 
-> Ajuste `environment.production.ts` para apontar para a URL real da API antes de publicar em um ambiente que não seja local.
+> Em produção o app chama `/api/*` (URL relativa) e o Nginx faz o proxy para o backend real através da variável de ambiente `API_UPSTREAM` (ver seção Docker abaixo). Isso evita hardcodar host/porta do backend no bundle do frontend.
 
 ## 🐳 Docker
 
@@ -122,11 +122,13 @@ O projeto tem dois Dockerfiles independentes: um para o frontend (Angular + Ngin
 
 ### Frontend ([Dockerfile](Dockerfile))
 
-Build multi-stage: compila o Angular e serve os arquivos estáticos com Nginx, incluindo fallback de rotas SPA e headers básicos de segurança ([nginx.conf](nginx.conf)).
+Build multi-stage: compila o Angular e serve os arquivos estáticos com Nginx, incluindo fallback de rotas SPA, headers básicos de segurança e proxy de `/api/*` para o backend real ([nginx.conf](nginx.conf)).
+
+O host/porta do backend é configurado via variável de ambiente `API_UPSTREAM` (padrão `api:4000`, útil em uma rede Docker/compose onde o serviço da API se chama `api`):
 
 ```bash
 docker build -t passeio-app .
-docker run -p 8080:80 passeio-app
+docker run -p 8080:80 -e API_UPSTREAM=meu-backend:4000 passeio-app
 ```
 
 ### API mock ([api/Dockerfile](api/Dockerfile))
